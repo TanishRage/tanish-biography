@@ -7,16 +7,16 @@ export function header() {
   return `
     <header class="site-header">
       <nav class="nav container" aria-label="Primary navigation">
-        <a class="brand" href="#home" aria-label="Return to profile overview">
+        <a class="brand" href="#home" aria-label="${esc(data.name)} home">
           <span class="brand-mark">${esc(data.initials)}</span>
-          <span><strong>${esc(data.name)}</strong><small>${esc(data.designation)}</small></span>
+          <span><strong>${esc(data.name)}</strong><small>${esc(data.role)}</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open menu">
           <span></span><span></span>
         </button>
         <div class="nav-menu" id="primary-menu">
           ${data.navigation.map((item) => `<a class="nav-link" href="${esc(item.href)}">${esc(item.label)}</a>`).join("")}
-          <a class="nav-cta" href="#contact">Contact office</a>
+          <a class="nav-cta" href="#contact">Get in touch</a>
         </div>
       </nav>
     </header>`;
@@ -28,21 +28,23 @@ export function hero() {
       <section class="hero" id="home" aria-labelledby="profile-name">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <div class="demo-badge"><span></span> Demonstration profile</div>
-            <p class="eyebrow">Academic leadership · Institutional excellence</p>
+            <p class="eyebrow">Computer engineering · Pune, India</p>
             <h1 id="profile-name">${esc(data.name)}</h1>
-            <p class="designation">${esc(data.designation)}</p>
-            <p class="institution">${esc(data.institution)}</p>
-            <p class="hero-intro">Advancing engineering education through academic integrity, purposeful innovation and collaborative institutional leadership.</p>
+            <p class="designation">${esc(data.headline)}</p>
+            <p class="institution">${esc(data.role)}</p>
+            <p class="hero-intro">${esc(data.heroIntroduction)}</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#leadership">Explore leadership</a>
-              <a class="button button-secondary" href="#contact">Office contact</a>
+              <a class="button button-primary" href="#projects">Explore my work</a>
+              <a class="button button-secondary" href="${esc(data.resume.path)}" download="${esc(data.resume.fileName)}">Download résumé</a>
+            </div>
+            <div class="hero-socials" aria-label="Social profiles">
+              ${data.socialLinks.map((social) => `<a href="${esc(social.url)}" target="_blank" rel="noopener noreferrer">${esc(social.name)}</a>`).join("")}
             </div>
           </div>
           <div class="portrait-panel">
             <div class="portrait-frame">
-              <img src="${esc(data.portrait)}" alt="${esc(data.portraitAlt)}" width="900" height="1100" fetchpriority="high" decoding="async" />
-              <div class="portrait-caption"><span>Principal &amp; Director</span><small>Institutional leadership</small></div>
+              <img src="${esc(data.portrait)}" alt="${esc(data.portraitAlt)}" width="1024" height="1365" fetchpriority="high" decoding="async" />
+              <div class="portrait-caption"><span>${esc(data.name)}</span><small>${esc(data.location)}</small></div>
             </div>
           </div>
         </div>
@@ -54,13 +56,12 @@ export function about() {
       <section class="section" id="about" aria-labelledby="about-title">
         <div class="container split-layout">
           <header class="section-heading reveal">
-            <p class="section-kicker">About the Director</p>
-            <h2 id="about-title">Leadership grounded in <em>academic purpose.</em></h2>
+            <p class="section-kicker">About me</p>
+            <h2 id="about-title">Curiosity is where <em>my story starts.</em></h2>
           </header>
           <div class="section-copy reveal">
-            <p class="lead">This demonstration profile presents an executive academic leader committed to strengthening teaching quality, research relevance and student outcomes.</p>
-            <p>The Director's role is centered on institutional stewardship: aligning faculty development, curriculum design and industry partnerships with the evolving needs of engineering education.</p>
-            <p class="data-note">Demonstration data only — qualifications, experience and achievements shown on this website are fictional placeholders.</p>
+            <p class="lead">${esc(data.biography)}</p>
+            <p>${esc(data.biographyContinuation)}</p>
           </div>
         </div>
       </section>`;

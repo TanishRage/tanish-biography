@@ -6,65 +6,96 @@ app.innerHTML = `
   ${header()}
   ${hero()}
   ${about()}
-  <section class="section" id="leadership" aria-labelledby="leadership-title">
+  <section class="section section-tinted" id="journey" aria-labelledby="journey-title">
     <div class="container">
-      <header class="section-heading reveal"><p class="section-kicker">Leadership vision</p><h2 id="leadership-title">Building institutions that are <em>future ready.</em></h2></header>
-      <div class="vision-grid">
-        ${portfolioData.contributions.map((item, index) => `
-          <article class="vision-card reveal">
-            <span>0${index + 1}</span><h3>${item.title}</h3><p>${item.text}</p>
-          </article>`).join("")}
-      </div>
-      <blockquote class="philosophy reveal">“Education must prepare students not only to enter the profession, but to improve it responsibly.”</blockquote>
-    </div>
-  </section>
-  <section class="section section-tinted" id="academics" aria-labelledby="academics-title">
-    <div class="container">
-      <header class="section-heading reveal"><p class="section-kicker">Academic profile</p><h2 id="academics-title">Qualifications &amp; experience</h2></header>
+      <header class="section-heading reveal"><p class="section-kicker">The journey so far</p><h2 id="journey-title">Building a foundation, <em>one step at a time.</em></h2></header>
       <div class="academic-layout">
         <div class="timeline reveal">
-          ${portfolioData.qualifications.map((item) => `<article><span>${item.degree}</span><h3>${item.field}</h3><p>${item.detail}</p></article>`).join("")}
+          ${portfolioData.education.map((item) => `
+            <article>
+              <span>${item.period}</span>
+              <h3>${item.title}</h3>
+              <p>${item.institution} · ${item.detail}</p>
+              ${item.status ? `<small>${item.status}${item.percentage ? ` · ${item.percentage}%` : ""}</small>` : ""}
+            </article>`).join("")}
         </div>
         <div class="experience-list reveal">
-          ${portfolioData.experience.map((item) => `<article><small>${item.period}</small><h3>${item.role}</h3><p>${item.detail}</p></article>`).join("")}
+          <article>
+            <small>${portfolioData.experience.title}</small>
+            <h3>Currently building</h3>
+            <p>${portfolioData.experience.description}</p>
+          </article>
+          ${portfolioData.academicResults.items.map((item) => `
+            <article><small>${item.label}</small><h3>${item.value}</h3><p>${item.detail}</p></article>`).join("")}
         </div>
       </div>
     </div>
   </section>
-  <section class="section" id="scholarship" aria-labelledby="scholarship-title">
+  <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="container">
-      <header class="section-heading reveal"><p class="section-kicker">Scholarship &amp; recognition</p><h2 id="scholarship-title">Research, innovation &amp; contribution</h2></header>
+      <header class="section-heading reveal"><p class="section-kicker">Tools in my toolkit</p><h2 id="skills-title">Learning out loud, <em>growing with every line.</em></h2></header>
       <div class="scholarship-grid">
-        <article class="scholarship-panel reveal"><h3>Research interests</h3><ul>${portfolioData.interests.map((item) => `<li>${item}</li>`).join("")}</ul></article>
-        <article class="scholarship-panel reveal"><h3>Publications — placeholders</h3><ol>${portfolioData.publications.map((item) => `<li>${item}</li>`).join("")}</ol></article>
-        <article class="scholarship-panel reveal"><h3>Patents — placeholders</h3><ul>${portfolioData.patents.map((item) => `<li>${item}</li>`).join("")}</ul></article>
-        <article class="scholarship-panel reveal"><h3>Awards &amp; achievements</h3>${portfolioData.awards.map((item) => `<div class="award"><strong>${item.title}</strong><p>${item.detail}</p></div>`).join("")}</article>
+        ${portfolioData.skillGroups.map((group) => `
+          <article class="scholarship-panel reveal">
+            <h3>${group.title}</h3>
+            <ul>${group.skills.map((skill) => `<li>${skill.name} — ${skill.level}</li>`).join("")}</ul>
+          </article>`).join("")}
       </div>
     </div>
   </section>
-  <section class="section institutional-banner" aria-label="Institutional contribution">
+  <section class="section section-tinted" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <header class="section-heading reveal"><p class="section-kicker">Selected work</p><h2 id="projects-title">Ideas, meet <em>experimentation.</em></h2></header>
+      <div class="project-list">
+        ${portfolioData.projects.map((project) => `
+          <article class="project-card reveal">
+            <div class="project-details">
+              <p class="project-status">${project.status}</p>
+              <h3>${project.name}</h3>
+              <p>${project.description}</p>
+              <div class="project-tags">${project.technology.map((tech) => `<span>${tech}</span>`).join("")}</div>
+              <div class="project-links">
+                ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">View project</a>` : ""}
+                ${project.repositoryUrl ? `<a href="${project.repositoryUrl}" target="_blank" rel="noopener noreferrer">Source code</a>` : ""}
+              </div>
+            </div>
+          </article>`).join("")}
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="learning-title">
+    <div class="container">
+      <header class="section-heading reveal"><p class="section-kicker">Beyond the classroom</p><h2 id="learning-title">Learning experiences &amp; interests</h2></header>
+      <div class="achievements-layout">
+        <div class="vision-grid reveal">
+          ${portfolioData.achievements.map((item) => `<article class="vision-card"><span>${item.meta}</span><h3>${item.title}</h3><p>${item.description}</p></article>`).join("")}
+        </div>
+        <div class="scholarship-panel reveal"><h3>Interests</h3><ul>${portfolioData.interests.map((item) => `<li>${item}</li>`).join("")}</ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="section institutional-banner" aria-label="Featured quote">
     <div class="container banner-inner reveal">
-      <p>Institutional priorities</p>
-      <h2>Quality in learning.<br />Integrity in leadership.</h2>
-      <a href="#contact">Engage with the office</a>
+      <p>Words I carry</p>
+      <h2>${portfolioData.quote.text}</h2>
+      <span>${portfolioData.quote.attribution} · ${portfolioData.quote.source}</span>
     </div>
   </section>
   <section class="section contact-section" id="contact" aria-labelledby="contact-title">
     <div class="container contact-layout">
-      <header class="section-heading reveal"><p class="section-kicker">Contact</p><h2 id="contact-title">Office of the Principal &amp; Director</h2></header>
+      <header class="section-heading reveal"><p class="section-kicker">Contact</p><h2 id="contact-title">Start a conversation</h2></header>
       <div class="contact-card reveal">
-        <div><small>Institution</small><strong>${portfolioData.institution}</strong></div>
         <div><small>Email</small><a href="mailto:${portfolioData.email}">${portfolioData.email}</a></div>
-        <div><small>Telephone</small><a href="tel:+912000000000">${portfolioData.phone}</a></div>
-        <div><small>Location</small><strong>${portfolioData.location}, India</strong></div>
+        <div><small>Telephone</small><a href="tel:${portfolioData.phone.replace(/[^\d+]/g, "")}">${portfolioData.phone}</a></div>
+        <div><small>Location</small><strong>${portfolioData.location}</strong></div>
+        <div><small>Résumé</small><a href="${portfolioData.resume.path}" target="_blank" rel="noopener noreferrer">${portfolioData.resume.fileName}</a></div>
       </div>
     </div>
   </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="current-year"></span> ${portfolioData.institution}</p>
-      <p class="demo-footer">Demonstration profile</p>
+      <p>© <span id="current-year"></span> ${portfolioData.name}</p>
       <a class="footer-credit" href="https://www.dypcoei.edu.in/incubation-centre/" target="_blank" rel="noopener noreferrer">Designed by Incubation Center, DYPCOEI</a>
       <a class="back-to-top" href="#home" aria-label="Back to top">↑</a>
     </div>
