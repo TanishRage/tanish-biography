@@ -1,121 +1,79 @@
 import { portfolioData } from "./data/portfolioData.js";
-import {
-  about,
-  achievements,
-  contact,
-  footer,
-  header,
-  hero,
-  interests,
-  journey,
-  projects,
-  quote,
-  resume,
-  skills,
-} from "./components.js";
+import { header, hero, about } from "./components.js";
 
 const app = document.querySelector("#app");
-
 app.innerHTML = `
   ${header()}
-  <main id="main-content">
-    ${hero()}
-    ${about()}
-    ${journey()}
-    ${skills()}
-    ${projects()}
-    ${achievements()}
-    ${interests()}
-    ${quote()}
-    ${resume()}
-    ${contact()}
+  ${hero()}
+  ${about()}
+  <section class="section" id="leadership" aria-labelledby="leadership-title">
+    <div class="container">
+      <header class="section-heading reveal"><p class="section-kicker">Leadership vision</p><h2 id="leadership-title">Building institutions that are <em>future ready.</em></h2></header>
+      <div class="vision-grid">
+        ${portfolioData.contributions.map((item, index) => `
+          <article class="vision-card reveal">
+            <span>0${index + 1}</span><h3>${item.title}</h3><p>${item.text}</p>
+          </article>`).join("")}
+      </div>
+      <blockquote class="philosophy reveal">“Education must prepare students not only to enter the profession, but to improve it responsibly.”</blockquote>
+    </div>
+  </section>
+  <section class="section section-tinted" id="academics" aria-labelledby="academics-title">
+    <div class="container">
+      <header class="section-heading reveal"><p class="section-kicker">Academic profile</p><h2 id="academics-title">Qualifications &amp; experience</h2></header>
+      <div class="academic-layout">
+        <div class="timeline reveal">
+          ${portfolioData.qualifications.map((item) => `<article><span>${item.degree}</span><h3>${item.field}</h3><p>${item.detail}</p></article>`).join("")}
+        </div>
+        <div class="experience-list reveal">
+          ${portfolioData.experience.map((item) => `<article><small>${item.period}</small><h3>${item.role}</h3><p>${item.detail}</p></article>`).join("")}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="scholarship" aria-labelledby="scholarship-title">
+    <div class="container">
+      <header class="section-heading reveal"><p class="section-kicker">Scholarship &amp; recognition</p><h2 id="scholarship-title">Research, innovation &amp; contribution</h2></header>
+      <div class="scholarship-grid">
+        <article class="scholarship-panel reveal"><h3>Research interests</h3><ul>${portfolioData.interests.map((item) => `<li>${item}</li>`).join("")}</ul></article>
+        <article class="scholarship-panel reveal"><h3>Publications — placeholders</h3><ol>${portfolioData.publications.map((item) => `<li>${item}</li>`).join("")}</ol></article>
+        <article class="scholarship-panel reveal"><h3>Patents — placeholders</h3><ul>${portfolioData.patents.map((item) => `<li>${item}</li>`).join("")}</ul></article>
+        <article class="scholarship-panel reveal"><h3>Awards &amp; achievements</h3>${portfolioData.awards.map((item) => `<div class="award"><strong>${item.title}</strong><p>${item.detail}</p></div>`).join("")}</article>
+      </div>
+    </div>
+  </section>
+  <section class="section institutional-banner" aria-label="Institutional contribution">
+    <div class="container banner-inner reveal">
+      <p>Institutional priorities</p>
+      <h2>Quality in learning.<br />Integrity in leadership.</h2>
+      <a href="#contact">Engage with the office</a>
+    </div>
+  </section>
+  <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-layout">
+      <header class="section-heading reveal"><p class="section-kicker">Contact</p><h2 id="contact-title">Office of the Principal &amp; Director</h2></header>
+      <div class="contact-card reveal">
+        <div><small>Institution</small><strong>${portfolioData.institution}</strong></div>
+        <div><small>Email</small><a href="mailto:${portfolioData.email}">${portfolioData.email}</a></div>
+        <div><small>Telephone</small><a href="tel:+912000000000">${portfolioData.phone}</a></div>
+        <div><small>Location</small><strong>${portfolioData.location}, India</strong></div>
+      </div>
+    </div>
+  </section>
   </main>
-  ${footer()}
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year"></span> ${portfolioData.institution}</p>
+      <p class="demo-footer">Demonstration profile</p>
+      <a class="footer-credit" href="https://www.dypcoei.edu.in/incubation-centre/" target="_blank" rel="noopener noreferrer">Designed by Incubation Center, DYPCOEI</a>
+      <a class="back-to-top" href="#home" aria-label="Back to top">↑</a>
+    </div>
+  </footer>
 `;
 
+document.querySelector("#current-year").textContent = new Date().getFullYear();
+
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const typingNode = document.querySelector(".typing-text");
-const roles = Array.isArray(portfolioData.roles)
-  ? portfolioData.roles.filter((role) => typeof role === "string" && role.trim())
-  : [];
-
-function startTyping() {
-  if (!typingNode || !roles.length) {
-    typingNode?.parentElement?.setAttribute("hidden", "");
-    return;
-  }
-
-  if (prefersReducedMotion) {
-    typingNode.textContent = roles[0];
-    return;
-  }
-
-  let roleIndex = 0;
-  let characterIndex = roles[0].length;
-  let deleting = false;
-  typingNode.textContent = roles[0];
-
-  function tick() {
-    const role = roles[roleIndex];
-    characterIndex += deleting ? -1 : 1;
-    typingNode.textContent = role.slice(0, characterIndex);
-    typingNode.setAttribute("aria-label", role);
-    let delay = deleting ? 38 : 76;
-
-    if (!deleting && characterIndex === role.length) {
-      deleting = true;
-      delay = 1500;
-    } else if (deleting && characterIndex === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      delay = 320;
-    }
-
-    window.setTimeout(tick, delay);
-  }
-
-  tick();
-}
-
-startTyping();
-
-document.querySelectorAll(".portrait-image").forEach((image) => {
-  const errorMessage = image.parentElement.querySelector(".portrait-error");
-  const showPortrait = () => image.classList.add("is-loaded");
-  image.addEventListener("load", showPortrait, { once: true });
-  image.addEventListener(
-    "error",
-    () => {
-      image.hidden = true;
-      errorMessage.hidden = false;
-    },
-    { once: true },
-  );
-  if (image.complete && image.naturalWidth > 0) showPortrait();
-});
-
-const heroSection = document.querySelector(".hero");
-if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-  let pointerFrame = 0;
-  heroSection.addEventListener("pointermove", (event) => {
-    if (pointerFrame) return;
-    const pointerX = event.clientX;
-    const pointerY = event.clientY;
-    pointerFrame = window.requestAnimationFrame(() => {
-      const bounds = heroSection.getBoundingClientRect();
-      const x = (pointerX - bounds.left) / bounds.width - 0.5;
-      const y = (pointerY - bounds.top) / bounds.height - 0.5;
-      heroSection.style.setProperty("--pointer-x", String(Math.max(-1, Math.min(1, x * 2))));
-      heroSection.style.setProperty("--pointer-y", String(Math.max(-1, Math.min(1, y * 2))));
-      pointerFrame = 0;
-    });
-  });
-  heroSection.addEventListener("pointerleave", () => {
-    heroSection.style.setProperty("--pointer-x", "0");
-    heroSection.style.setProperty("--pointer-y", "0");
-  });
-}
-
 const menuButton = document.querySelector(".menu-toggle");
 const menu = document.querySelector(".nav-menu");
 
@@ -127,11 +85,11 @@ function closeMenu() {
 }
 
 menuButton.addEventListener("click", () => {
-  const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!isExpanded));
-  menuButton.setAttribute("aria-label", isExpanded ? "Open menu" : "Close menu");
-  menu.classList.toggle("is-open", !isExpanded);
-  document.body.classList.toggle("menu-open", !isExpanded);
+  const open = menuButton.getAttribute("aria-expanded") === "true";
+  menuButton.setAttribute("aria-expanded", String(!open));
+  menuButton.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+  menu.classList.toggle("is-open", !open);
+  document.body.classList.toggle("menu-open", !open);
 });
 
 menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
@@ -141,208 +99,42 @@ document.addEventListener("keydown", (event) => {
 
 const revealElements = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !prefersReducedMotion) {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 },
-  );
-  revealElements.forEach((element) => revealObserver.observe(element));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealElements.forEach((element) => observer.observe(element));
 } else {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
-const counterElements = document.querySelectorAll("[data-counter]");
-function animateCounters() {
-  counterElements.forEach((counter) => {
-    const target = Number(counter.dataset.counter);
-    if (prefersReducedMotion || target === 0) {
-      counter.textContent = String(target);
-      return;
-    }
-    const startTime = performance.now();
-    const duration = 900;
-    function updateCounter(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      counter.textContent = String(Math.round(target * progress));
-      if (progress < 1) window.requestAnimationFrame(updateCounter);
-    }
-    window.requestAnimationFrame(updateCounter);
-  });
-}
-
-const stats = document.querySelector(".stats-grid");
-if (stats && "IntersectionObserver" in window) {
-  const statsObserver = new IntersectionObserver(
-    (entries, observer) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        animateCounters();
-        observer.disconnect();
-      }
-    },
-    { threshold: 0.3 },
-  );
-  statsObserver.observe(stats);
-} else {
-  animateCounters();
-}
-
-document.querySelector("#current-year").textContent = String(new Date().getFullYear());
-
-const projectFilters = document.querySelectorAll("[data-project-filter]");
-projectFilters.forEach((filter) => {
-  filter.addEventListener("click", () => {
-    const selectedCategory = filter.dataset.projectFilter;
-    projectFilters.forEach((button) => {
-      const isActive = button === filter;
-      button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
-
-    document.querySelectorAll(".project-card[data-project-category]").forEach((card) => {
-      card.hidden =
-        selectedCategory !== "all" && card.dataset.projectCategory !== selectedCategory;
-    });
-  });
+const backToTop = document.querySelector(".back-to-top");
+backToTop.classList.remove("is-visible");
+window.addEventListener("scroll", () => {
+  backToTop.classList.toggle("is-visible", window.scrollY > 480);
+}, { passive: true });
+backToTop.addEventListener("click", (event) => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
 });
 
-function normalizeSkillName(value) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
-}
-
-document.querySelectorAll("[data-floating-skill]").forEach((label) => {
-  label.addEventListener("click", (event) => {
-    event.preventDefault();
-    const targetSkill = normalizeSkillName(label.dataset.floatingSkill);
-    const skillRows = [...document.querySelectorAll(".skill-row")];
-    const matchingRows = skillRows.filter((row) =>
-      label.dataset.floatingSkill
-        .split("&")
-        .some((name) => normalizeSkillName(row.querySelector(".skill-name").textContent) === normalizeSkillName(name)),
-    );
-    const skillsSection = document.querySelector("#skills");
-    skillsSection.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "start",
-    });
-    skillRows.forEach((row) => row.classList.remove("is-highlighted"));
-    matchingRows.forEach((row) => row.classList.add("is-highlighted"));
-    if (targetSkill && matchingRows.length) {
-      window.setTimeout(() => {
-        matchingRows.forEach((row) => row.classList.remove("is-highlighted"));
-      }, 2200);
-    }
+const navLinks = [...document.querySelectorAll(".nav-link")];
+const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+function updateActiveLink() {
+  let current = sections[0];
+  sections.forEach((section) => {
+    if (section.getBoundingClientRect().top <= 180) current = section;
   });
-});
-
-const activeSectionLinks = document.querySelectorAll(".nav-link, .brand[href^=\"#\"]");
-const observedSections = [...activeSectionLinks]
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean)
-  .filter((section, index, sections) => sections.indexOf(section) === index);
-
-function updateActiveSection() {
-  const headerHeight = document.querySelector(".site-header").offsetHeight;
-  const marker = headerHeight + Math.min(140, window.innerHeight * 0.2);
-  let activeSection = observedSections[0];
-
-  observedSections.forEach((section) => {
-    if (section.getBoundingClientRect().top <= marker) activeSection = section;
-  });
-
-  activeSectionLinks.forEach((link) => {
-    const isActive = link.getAttribute("href") === `#${activeSection?.id}`;
-    link.classList.toggle("is-active", isActive);
-    if (isActive) link.setAttribute("aria-current", "location");
+  navLinks.forEach((link) => {
+    const active = link.getAttribute("href") === `#${current?.id}`;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
 }
-
-let activeSectionFrame = 0;
-window.addEventListener(
-  "scroll",
-  () => {
-    if (!activeSectionFrame) {
-      activeSectionFrame = window.requestAnimationFrame(() => {
-        updateActiveSection();
-        activeSectionFrame = 0;
-      });
-    }
-  },
-  { passive: true },
-);
-window.addEventListener("resize", updateActiveSection);
-updateActiveSection();
-
-const contactForm = document.querySelector("#contact-form");
-const formStatus = document.querySelector("#form-status");
-const formFields = [...contactForm.querySelectorAll("input, textarea")];
-
-function setFormStatus(message, state) {
-  formStatus.textContent = message;
-  formStatus.classList.toggle("is-error", state === "error");
-  formStatus.classList.toggle("is-success", state === "success");
-}
-
-formFields.forEach((field) => {
-  field.addEventListener("input", () => {
-    field.setCustomValidity("");
-    field.removeAttribute("aria-invalid");
-    setFormStatus(
-      "This form validates your message locally; it does not send or store it.",
-      "neutral",
-    );
-  });
-});
-
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const blankField = formFields.find((field) => !field.value.trim());
-  formFields.forEach((field) => {
-    field.setCustomValidity(
-      field.value.trim() ? "" : `${field.labels[0].textContent.replace("*", "").trim()} is required.`,
-    );
-  });
-
-  const invalidField = blankField || formFields.find((field) => !field.checkValidity());
-  if (invalidField) {
-    const message = blankField
-      ? `${blankField.labels[0].textContent.replace("*", "").trim()} is required.`
-      : invalidField.type === "email"
-        ? "Enter a valid email address."
-        : "Please check the highlighted field.";
-    setFormStatus(message, "error");
-    invalidField.setAttribute("aria-invalid", "true");
-    invalidField.reportValidity();
-    return;
-  }
-
-  const senderName = formFields.find((field) => field.name === "name").value.trim();
-  const confirmation = portfolioData.email
-    ? `Thanks, ${senderName}. Your details are valid, but this portfolio does not send messages. Email ${portfolioData.email} directly.`
-    : `Thanks, ${senderName}. Your details are valid, but no message destination is configured.`;
-  setFormStatus(confirmation, "success");
-});
-
-const resumeFrame = document.querySelector(".resume-preview iframe");
-if (resumeFrame && portfolioData.resume?.path) {
-  const showResumeError = () => {
-    const error = document.createElement("p");
-    error.className = "resume-preview-error";
-    error.setAttribute("role", "status");
-    error.textContent = `Preview unavailable. Use the download link to view ${portfolioData.resume.fileName || "the résumé"}.`;
-    resumeFrame.replaceWith(error);
-  };
-
-  fetch(portfolioData.resume.path)
-    .then((response) => {
-      if (!response.ok) showResumeError();
-    })
-    .catch(showResumeError);
-}
+window.addEventListener("scroll", updateActiveLink, { passive: true });
+updateActiveLink();
