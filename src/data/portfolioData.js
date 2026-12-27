@@ -10,6 +10,7 @@ export const portfolioData = {
   portraitAlt: "Tanish Bhavsar in a formal suit in a garden",
   heroIntroduction:
     "First-year Computer Engineering student, learning how ideas become things people can use.",
+  floatingSkills: ["C", "HTML & CSS", "Problem solving"],
   roles: [
     "Computer Engineering Student",
     "Aspiring Full-Stack Developer",
@@ -55,38 +56,45 @@ export const portfolioData = {
       { label: "CGPA", value: "—", detail: "Updated when available" },
       { label: "Semester marks", value: "—", detail: "Results pending" },
     ],
+    semesters: [],
   },
   skillGroups: [
     {
       title: "Programming & web",
+      icon: "code",
       skills: [
-        { name: "C", level: "Intermediate" },
-        { name: "Python", level: "Beginner" },
-        { name: "HTML", level: "Beginner" },
-        { name: "CSS", level: "Beginner" },
-        { name: "Java", level: "Not started" },
+        { name: "C", mark: "C", level: "Intermediate", state: "learning" },
+        { name: "Python", mark: "Py", level: "Beginner", state: "learning" },
+        { name: "HTML", mark: "5", level: "Beginner", state: "learning" },
+        { name: "CSS", mark: "3", level: "Beginner", state: "learning" },
+        { name: "Java", mark: "J", level: "Not started", state: "not-started" },
       ],
     },
     {
       title: "Tools & creative",
+      icon: "spark",
       skills: [
-        { name: "Visual Studio Code", level: "In use" },
-        { name: "Git", level: "In use" },
-        { name: "GitHub", level: "In use" },
-        { name: "Lovable", level: "Exploring" },
-        { name: "Video editing", level: "Creative skill" },
+        { name: "Visual Studio Code", mark: "VS", level: "In use", state: "tool" },
+        { name: "Git", mark: "Git", level: "In use", state: "tool" },
+        { name: "GitHub", mark: "GH", level: "In use", state: "tool" },
+        { name: "Lovable", mark: "L", level: "Exploring", state: "tool" },
+        { name: "Video editing", mark: "▶", level: "Creative skill", state: "creative" },
+        { name: "Vibe coding", mark: "</>", level: "Hands-on exploration", state: "creative" },
       ],
     },
   ],
   projects: [
     {
       name: "CityPulse",
+      eyebrow: "Independent experiment · In progress",
       description:
         "A project concept for helping people discover interesting places to visit around Pune. Still an experiment in shaping an idea into a useful digital experience.",
       technology: ["Lovable"],
       status: "Concept / unfinished",
+      category: "Experiment",
       liveUrl: "https://cityscape-compass-21.lovable.app/",
       repositoryUrl: "https://github.com/TanishRage/cityscape-compass-21",
+      monogram: "CP",
     },
   ],
   achievements: [
@@ -94,23 +102,49 @@ export const portfolioData = {
       title: "Illuminate Workshop",
       description: "Workshop completed.",
       meta: "Workshop",
+      icon: "spark",
     },
   ],
   experience: {
     title: "A beginning, not a finished résumé",
     description:
       "I’m at the start of my professional journey. I haven’t held a professional role or internship yet; for now, my focus is learning, experimenting, and building a strong foundation.",
+    label: "Currently building",
   },
-  interests: ["Programming", "Technology", "Minecraft", "GTA V", "Video editing"],
+  interests: [
+    { name: "Programming", icon: "code" },
+    { name: "Technology", icon: "spark" },
+    { name: "Minecraft", icon: "game" },
+    { name: "GTA V", icon: "game" },
+    { name: "Video editing", icon: "play" },
+  ],
   quote: {
     text: "As long as I'm alive, I have infinite chances.",
     attribution: "Monkey D. Luffy",
     source: "One Piece",
   },
+  statistics: [
+    { value: 1, suffix: "st", label: "Year of B.Tech" },
+    { value: 1, suffix: "", label: "Project in progress" },
+    { value: 1, suffix: "", label: "Workshop completed" },
+    { value: 0, suffix: "", label: "Professional roles" },
+  ],
   socialLinks: [
-    { name: "GitHub", url: "https://github.com/TanishRage" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/tanish-bhavsar-33273343b/" },
-    { name: "Instagram", url: "https://www.instagram.com/tanishh_bhavsar/" },
+    {
+      name: "GitHub",
+      url: "https://github.com/TanishRage",
+      icon: "github",
+    },
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/in/tanish-bhavsar-33273343b/",
+      icon: "linkedin",
+    },
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/tanishh_bhavsar/",
+      icon: "instagram",
+    },
   ],
   resume: {
     path: "./Tanish_Bhavsar_Resume_Draft.pdf",
